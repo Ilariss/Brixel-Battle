@@ -69,9 +69,17 @@ void update_bullets(){
             bullets[i].position.x += DX[bullets[i].dir] * BULLET_SPEED;
             bullets[i].position.y += DY[bullets[i].dir] * BULLET_SPEED;
                 
-            // cella della mappa (Tile) in cui si trova il proiettile
-            int tile_x = bullets[i].position.x / TILE;
-            int tile_y = bullets[i].position.y / TILE;
+            // Controlla la cella raggiunta dal fronte del proiettile.
+            int collision_x = bullets[i].position.x + TILE / 2;
+            int collision_y = bullets[i].position.y + TILE / 2;
+            switch (bullets[i].dir) {
+            case DIR_UP: collision_y = bullets[i].position.y; break;
+            case DIR_RIGHT: collision_x = bullets[i].position.x + TILE - 1; break;
+            case DIR_DOWN: collision_y = bullets[i].position.y + TILE - 1; break;
+            case DIR_LEFT: collision_x = bullets[i].position.x; break;
+            }
+            int tile_x = collision_x / TILE;
+            int tile_y = collision_y / TILE;
 
             //il proiettile si scontra con qualcosa
             TileType currentTileType = get_tile_type(tile_x, tile_y);

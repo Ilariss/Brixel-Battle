@@ -2,7 +2,7 @@
 #include "game.h"
 #include "bonus.h"
 
-int frame_count = 0;
+uint32_t frame_count = 0;
 static bool players_ready[MAX_PLAYERS] = {false};
 static bool game_started = false;
 static bool start_requested = false;
