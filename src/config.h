@@ -5,8 +5,8 @@
 
 #define MAX_PLAYERS 4
 #define TILE 8          // Dimensioni in pixel di una cella
-#define MAP_WIDTH 20    // Righe
-#define MAP_HEIGHT 18   // Colonne (ultime due per il punteggio)
+#define MAP_WIDTH 20    // Colonne
+#define MAP_HEIGHT 18   // Righe (ultime due per il punteggio)
 #define TANK_SPEED 1    // Pixel per frame
 #define BULLET_SPEED 3    // Pixel per frame
 #define BONUS_INTERVAL 420 

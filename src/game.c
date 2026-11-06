@@ -11,7 +11,14 @@ static bool lobby_restart_requested = false;
 static int winner_player = -1;
 static int players_in_match = 0;
 
-static void draw_record(void);
+static int ready_player_count(void){
+    int count = 0;
+    for(int i = 0; i < MAX_PLAYERS; i++){
+        if(players_ready[i])
+            count++;
+    }
+    return count;
+}
 
 void init_game(){
     frame_count = 0;
@@ -69,7 +76,7 @@ void update_game(){
 
     if(!game_started){
         if(start_requested){
-            if(players_ready[0]){
+            if(players_ready[0] && ready_player_count() >= 2){
                 players_in_match = 0;
                 for(int i = 0; i < MAX_PLAYERS; i++){
                     if(players_ready[i]){
@@ -100,7 +107,7 @@ void update_game(){
         if(active_players <= 1)
             game_over = true;
     }
-    if (frame_count % BONUS_INTERVAL == 0){ //ogni 20 secondi
+    if (frame_count % BONUS_INTERVAL == 0){ // ogni 7 secondi a 60 FPS
         spawn_bonus();
     }
 }
@@ -135,7 +142,12 @@ void draw(){
         for(int i = 0; i < MAX_PLAYERS; i++){
             text(players_ready[i] ? ready_labels[i] : waiting_labels[i], 36, 52 + i * 16);
         }
-        text(players_ready[0] ? "HOST: Z TO START" : "HOST: PRESS X FIRST", 8, 124);
+        if(players_ready[0] && ready_player_count() >= 2)
+            text("P1: Z TO START", 24, 124);
+        else if(!players_ready[0])
+            text("P1 PRESS X TO JOIN", 8, 124);
+        else
+            text("NEED 2 PLAYERS READY", 0, 124);
         return;
     }
 
@@ -144,24 +156,4 @@ void draw(){
     draw_bullets();
     draw_bonus();
     draw_score();
-    draw_record();
-}
-
-static void draw_record(void){
-    *DRAW_COLORS = 0x03;
-    char buf[20] = "RECORD:";
-    char digits[10];
-    unsigned int value = (unsigned int)record;
-    unsigned int digit_count = 0;
-    unsigned int cursor = 7;
-
-    do {
-        digits[digit_count++] = (char)('0' + value % 10u);
-        value /= 10u;
-    } while(value > 0u);
-
-    while(digit_count > 0u)
-        buf[cursor++] = digits[--digit_count];
-    buf[cursor] = '\0';
-    text(buf, 0, MAP_HEIGHT * TILE + 8);
 }

@@ -53,6 +53,7 @@ void bullet_start_move(int i){
     bullets[free_slot].dir = get_tank_dir(i);
     bullets[free_slot].owner = (uint8_t)i;
     bullets[free_slot].is_active = true;
+    tone(1100u | (180u << 16), 7, 65, TONE_PULSE1 | TONE_MODE2);
     fire_cooldown[i] = (uint8_t)(tank_has_bonus(i, BONUS_RAPID) ?
         RAPID_FIRE_COOLDOWN : NORMAL_FIRE_COOLDOWN);
 }
