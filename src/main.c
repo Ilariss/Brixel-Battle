@@ -4,7 +4,7 @@
 static uint8_t prev_states[MAX_PLAYERS] = {0};
 
 void start(){
-    // Palette: 1 sfondo, 2 mattoni, 3 carri/testo, 4 acciaio/accento 
+    // Palette: 1 background, 2 bricks, 3 tanks/text, 4 steel/accent
     PALETTE[0] = 0x0f1a24;
     PALETTE[1] = 0xb4502a;
     PALETTE[2] = 0xe6e6c8;
@@ -20,7 +20,7 @@ void input(){
         uint8_t current_state = *gamepads[i];
         uint8_t just_pressed = current_state & (current_state ^ prev_states[i]);
 
-        handle_input(i, current_state, just_pressed);   // sempre, non solo alla pressione
+        handle_input(i, current_state, just_pressed);   // Always, not only on press
         prev_states[i] = current_state;
     }
 }

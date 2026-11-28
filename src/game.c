@@ -54,7 +54,7 @@ void handle_input(int i, uint8_t held, uint8_t pressed){
 
     if(!is_tank_active(i)) return;
 
-    // Movimento: si legge lo stato TENUTO, una sola direzione alla volta
+    // Movement: read the held state and allow only one direction at a time
     if (held & BUTTON_UP)     
         tank_start_move(i, DIR_UP);
     if (held & BUTTON_RIGHT)   
@@ -107,7 +107,7 @@ void update_game(){
         if(active_players <= 1)
             game_over = true;
     }
-    if (frame_count % BONUS_INTERVAL == 0){ // ogni 7 secondi a 60 FPS
+    if (frame_count % BONUS_INTERVAL == 0){ // Spawn every 7 seconds at 60 FPS
         spawn_bonus();
     }
 }

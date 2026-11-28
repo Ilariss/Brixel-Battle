@@ -6,7 +6,7 @@
 struct Tank {
     struct Point position;
     uint8_t dir;
-    uint8_t moving;          // pixel rimanenti del passo corrente
+    uint8_t moving;          // Remaining pixels in the current step
     bool active;
     bool joined;
     uint16_t shield_timer;

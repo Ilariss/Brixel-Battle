@@ -66,11 +66,11 @@ void update_bullets(){
 
     for(int i = 0; i < MAX_PLAYERS * BULLETS_PER_PLAYER; i++){
         if(bullets[i].is_active){
-            // il proiettile avanza
+            // Advance the bullet
             bullets[i].position.x += DX[bullets[i].dir] * BULLET_SPEED;
             bullets[i].position.y += DY[bullets[i].dir] * BULLET_SPEED;
-                
-            // Controlla la cella raggiunta dal fronte del proiettile.
+
+            // Check the cell reached by the bullet's leading edge
             int collision_x = bullets[i].position.x + TILE / 2;
             int collision_y = bullets[i].position.y + TILE / 2;
             switch (bullets[i].dir) {
@@ -82,7 +82,7 @@ void update_bullets(){
             int tile_x = collision_x / TILE;
             int tile_y = collision_y / TILE;
 
-            //il proiettile si scontra con qualcosa
+            // The bullet collides with something
             TileType currentTileType = get_tile_type(tile_x, tile_y);
             if(currentTileType != EMPTY){
                 bullets[i].is_active = false;
@@ -91,9 +91,9 @@ void update_bullets(){
                 continue;
             }
 
-            //il proiettile colpisce un carro armato
+            // The bullet hits a tank
             for(int j = 0; j < MAX_PLAYERS; j++){
-                if(j == bullets[i].owner || !is_tank_active(j)) continue; // non colpisco chi spara o carri inattivi
+                if(j == bullets[i].owner || !is_tank_active(j)) continue; // Do not hit the shooter or inactive tanks
                 int tank_x = get_tank_pos(j).x;
                 int tank_y = get_tank_pos(j).y;
                 if(bullets[i].position.x >= tank_x && bullets[i].position.x < tank_x + TILE &&
@@ -102,7 +102,7 @@ void update_bullets(){
                     if(tank_absorb_shield_hit(j))
                         break;
                     tank_deactivate(j);
-                    //gestione punteggio 
+                    // Update the score
                     add_score(bullets[i].owner);
                     break;
                 }

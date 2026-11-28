@@ -5,7 +5,7 @@
 struct Tank tanks[MAX_PLAYERS];
 
 void init_tanks(){
-    //posizioni iniziali
+    // Initial positions
     struct Point start_tiles[MAX_PLAYERS] = {
         {1, 1}, {18, 1}, {1, 16}, {18, 16}
     };
@@ -43,8 +43,8 @@ void draw_tanks(){
         }
 
         *DRAW_COLORS = 0x03;
-        rect(x + 1, y + 1, 6, 6);                       //corpo
-        switch (tanks[i].dir) {                            // cannone
+        rect(x + 1, y + 1, 6, 6);                       // Body
+        switch (tanks[i].dir) {                         // Cannon
         case 0: rect(x + 3, y, 2, 3); break;
         case 1: rect(x + 5, y + 3, 3, 2); break;
         case 2: rect(x + 3, y + 5, 2, 3); break;
@@ -58,11 +58,11 @@ void draw_tanks(){
 }
 
 void tank_start_move(int i, uint8_t dir){
-    if (tanks[i].moving) return;       // passo gia' in corso: l'input viene ignorato
-    //prossima posizione del carro armato
+    if (tanks[i].moving) return;       // Step already in progress: ignore the input
+    // Next tank position
     int x = (tanks[i].position.x + DX[dir]*TILE) / TILE ;
     int y = (tanks[i].position.y + DY[dir]*TILE) / TILE;
-    //per la grafica cambio la direzione
+    // For graphics, change the direction
     tanks[i].dir = dir; 
     if(get_tile_type(x, y) == EMPTY)             
         tanks[i].moving = TILE;

@@ -11,7 +11,7 @@ static bool bonus_active;
 
 static uint32_t rnd(void) {
     uint32_t value = rng_state;
-    value ^= value << 13;   //XOR
+    value ^= value << 13;  // XOR with the shifted value
     value ^= value >> 17;
     value ^= value << 5;
     rng_state = value;
