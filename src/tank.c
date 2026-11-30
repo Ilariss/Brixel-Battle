@@ -57,14 +57,31 @@ void draw_tanks(){
     }
 }
 
+static bool tanks_overlap_position(int i, int x, int y){
+    for(int j = 0; j < MAX_PLAYERS; j++){
+        if(j == i || !tanks[j].active) continue;
+
+        int other_x = tanks[j].position.x;
+        int other_y = tanks[j].position.y;
+        if(x < other_x + TILE && x + TILE > other_x &&
+           y < other_y + TILE && y + TILE > other_y)
+            return true;
+    }
+    return false;
+}
+
 void tank_start_move(int i, uint8_t dir){
     if (tanks[i].moving) return;       // Step already in progress: ignore the input
-    // Next tank position
-    int x = (tanks[i].position.x + DX[dir]*TILE) / TILE ;
-    int y = (tanks[i].position.y + DY[dir]*TILE) / TILE;
+
+    int target_x = tanks[i].position.x + DX[dir]*TILE;
+    int target_y = tanks[i].position.y + DY[dir]*TILE;
+    int tile_x = target_x / TILE;
+    int tile_y = target_y / TILE;
+
     // For graphics, change the direction
-    tanks[i].dir = dir; 
-    if(get_tile_type(x, y) == EMPTY)             
+    tanks[i].dir = dir;
+    if(get_tile_type(tile_x, tile_y) == EMPTY &&
+       !tanks_overlap_position(i, target_x, target_y))
         tanks[i].moving = TILE;
 }
 
@@ -77,8 +94,16 @@ void update_tanks(){
 
         int speed = tanks[i].speed_timer > 0 ? TANK_SPEED * 2 : TANK_SPEED;
         int step = tanks[i].moving < speed ? tanks[i].moving : speed;
-        tanks[i].position.x = (int16_t)(tanks[i].position.x + DX[tanks[i].dir] * step);
-        tanks[i].position.y = (int16_t)(tanks[i].position.y + DY[tanks[i].dir] * step);
+        int next_x = tanks[i].position.x + DX[tanks[i].dir] * step;
+        int next_y = tanks[i].position.y + DY[tanks[i].dir] * step;
+
+        if(tanks_overlap_position(i, next_x, next_y)){
+            tanks[i].moving = 0;
+            continue;
+        }
+
+        tanks[i].position.x = (int16_t)next_x;
+        tanks[i].position.y = (int16_t)next_y;
         tanks[i].moving = (uint8_t)(tanks[i].moving - step);
     }
 }
