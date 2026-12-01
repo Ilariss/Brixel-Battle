@@ -6,7 +6,7 @@
 
 ## 🇬🇧 English
 
-**Brixel Battle** is a top-down, tile-based tank battle for 2 to 4 players, written in C for the [WASM-4](https://wasm4.org) fantasy console. Destroy bricks, dodge enemy fire, grab power-ups and be the last tank standing!
+**Brixel Battle** is a top-down, tile-based tank battle for 2 to 4 players, written in C for the [WASM-4](https://wasm4.org) fantasy console.
 
 ### Features
 
@@ -91,7 +91,7 @@ The map layout is defined in `map.c` (`INITAL_MAP`): only the top-left quadrant 
 
 ## 🇮🇹 Italiano
 
-**Brixel Battle** è un gioco di battaglie tra carri armati con vista dall'alto, basato su tile, per 2–4 giocatori, scritto in C per la console fantasy [WASM-4](https://wasm4.org). Distruggi i mattoni, schiva i colpi nemici, raccogli i potenziamenti e sii l'ultimo carro rimasto in campo!
+**Brixel Battle** è un gioco di battaglie tra carri armati con vista dall'alto, basato su tile, per 2–4 giocatori, scritto in C per la console fantasy [WASM-4](https://wasm4.org).
 
 ### Caratteristiche
 
